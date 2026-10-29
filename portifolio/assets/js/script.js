@@ -376,12 +376,12 @@ if (backToTop) {
 
 // Project Modal
 const projectData = {
-    'cont-js': {
-        title: 'ContJS',
-        icon: '<i class="fas fa-address-book"></i>',
-        description: 'Aplicação full stack em Node.js para gerenciar contatos pessoais, com autenticação, proteção CSRF e deploy no Render. Utiliza Express + EJS no backend, MongoDB Atlas para persistência, sessões com express-session + connect-mongo, e build de assets com Webpack + Babel.',
-        tags: ['Node.js', 'Express', 'MongoDB', 'JavaScript'],
-        github: 'https://github.com/igordesouzabranco/cont-js'
+    'snakit': {
+        title: 'Snakit',
+        icon: '<i class="fas fa-terminal"></i>',
+        description: 'CLI para automação e gerenciamento de tarefas via terminal. Projeto construído com foco em produtividade, extensibilidade e boas práticas de desenvolvimento.',
+        tags: ['CLI', 'Node.js', 'JavaScript'],
+        github: 'https://github.com/igordesouzabranco/snakit-cli'
     },
     'origo-api': {
         title: 'Origo API',
