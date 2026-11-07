@@ -1,65 +1,37 @@
-# Portfolio Igor Branco - Agent Guide
+## Visual Direction: authentic terminal (redesign)
 
-## Project Type
-Static HTML/CSS/JS portfolio site. No build tools, no package.json, no bundler.
+Goal: make every terminal on the site look like a real terminal and drop the generic "AI template" look. **Visual changes only. No functional change.**
 
-## Structure
-```
-portifolio/          ← site root (deployed to Netlify)
-  index.html         ← single-page app, all sections here
-  404.html           ← custom Netlify 404 page
-  assets/
-    css/style.css    ← all styles (single file)
-    js/script.js     ← scroll handlers, modal, animations, back-to-top
-    js/msg.js        ← Netlify Forms submission logic
-    js/github.js     ← busca e renderiza últimos commits públicos do GitHub
-    img/             ← pixel art and images
-    cv/cv.pdf        ← user's CV for download
-```
+### Where to work
+- Prefer `assets/css/style.css` (single stylesheet). Use `::before`/`::after` and extra classes for decorative things like the colored prompt.
+- Touch `index.html` only for purely decorative markup (e.g. `<span>` wrappers for prompt colors). Never rename or remove IDs, classes or `data-*` attributes used by JS.
+- Do not edit logic in `script.js`, `msg.js` or `github.js`. The typing effect, modal (`projectData`), form, scroll listener and GitHub fetch stay exactly as they are.
 
-## Deployment
-- **Netlify** auto-deploys from GitHub pushes (no CLI needed locally)
-- Repo: `igordesouzabranco/portfolio-igor-branco`
-- Netlify Forms configured via `data-netlify="true"` in `index.html`
-- Contact form uses `fetch()` in `msg.js` (not a page-reload form)
+### Overrides to the rules above
+- **Content Language:** site-written messages stay pt-BR. Real command names and real output formats (`git log`, `ls`, `npm`, `HEAD -> master`, commit hashes) may stay as in a real terminal.
+- **Fonts:** still Fira Code only. Do not add any other font.
+- **Hero name animation:** keep the cyclic 2.5s linear mechanism (not ping-pong), but swap the colors for the palette's ANSI colors (green→blue→magenta→red→yellow→green).
+- **New libraries:** only via CDN, always with `defer`, and only if they don't touch existing logic. Do NOT migrate to xterm.js (it would replace the typing JS).
 
-## Content Language
-All user-facing text is **Portuguese (pt-BR)**. Never write English in HTML/CSS/JS content.
+### Palette (Tokyo Night, as CSS variables in `:root`)
+`--bg #1a1b26`, `--fg #c0caf5`, `--selection #283457`, `--comment #565f89`, `--blue #7aa2f7`.
+Remaining ANSI colors (normal and bright): https://tokyonight.org/palette/
+No hardcoded color values outside `:root`.
 
-## Key Conventions
+### Look and feel
+- Window: no macOS-style colored dots, no glow, no outer shadow, border radius max 4px, simple Linux-style title bar (`igor@dev: ~/portfolio`).
+- Forbidden: neon green, gradients, glassmorphism, animated gradient on hover.
+- Text: Fira Code ~14px, line-height ~1.25, no letter-spacing.
+- Prompt: `igor@dev:~/portfolio$` (user green, host blue, path cyan). No generic `> _`.
+- Cursor: solid block, blinking with `steps(1)`. Text selection uses `--selection`.
+- Output colors like a real terminal: git hash yellow, `(HEAD -> master)` cyan/green, errors red, `[ OK ]` green.
+- Section titles and `//` comments must not look like a template (e.g. `$ ls skills/`), keeping the existing content text.
+- Hover: color inversion (background = fg, text = bg) or a 1px blue border. Skill bars, if any, use blocks (████░░) or a flat border.
+- Thin terminal-style scrollbar, solid 1px borders.
+- Keep the animations toggle and `prefers-reduced-motion` working for every new animation (cursor blink included).
 
-### Animations
-- All CSS animations are toggleable via a footer button (localStorage persistence)
-- `prefers-reduced-motion` media query also disables animations
-- Color animation on hero name is **cyclic** (green→blue→purple→red→yellow→green), 2.5s linear — NOT ping-pong
-
-### Project Cards & Modals
-- Each card has a `data-project` attribute linking to `projectData` object in `script.js`
-- Modal open/close: click card or button → modal appears; click overlay/press ESC → modal closes
-- When adding/modifying projects, update **both** `index.html` (card HTML) and `script.js` (`projectData` object)
-
-### Experience Timeline
-- Timeline items use class `.timeline-item` with `.timeline-content` inside
-- Styles are in `style.css` under `.timeline` section
-
-### Performance Rules
-- Only font loaded: **Fira Code** (Google Fonts, preloaded)
-- All JS uses `defer`
-- Single scroll listener with `requestAnimationFrame` (do not add more scroll listeners)
-- Do not add unused font imports
-
-### GitHub Activity (Section #now)
-- Fetches recent commits via GitHub REST API: `/users/{username}/repos?sort=pushed` + `/repos/{owner}/{repo}/commits`
-- No authentication required — public endpoints, 60 req/hour rate limit per IP
-- Cache stored in `sessionStorage` (5-minute TTL) to avoid redundant requests
-- Data source: all public repos of `igordesouzabranco`, sorted by most recently pushed
-
-### GitHub CLI
-- Located at: `C:\Program Files\GitHub CLI\gh.exe`
-- Authenticated as `igordesouzabranco`
-- Use `& "C:\Program Files\GitHub CLI\gh.exe" repo list` for repo queries
-
-## Content Source
-- User's real projects are pinned in the portfolio (repos: calcIMC, Origo API, Collegium API)
-- CV data in `assets/cv/cv.pdf` is the source of truth for experience/skills
-- User provided pixel art image `igorpixel.png`
+### Before delivering
+1. Before/after screenshots at 1440px and 390px.
+2. Test: animations toggle, project modal (click + ESC), contact form, `#now` section (including the loading and error states), Shift x3 easter egg, mobile hamburger, 404 page.
+3. If anything breaks, revert that part.
+4. List the files changed.
