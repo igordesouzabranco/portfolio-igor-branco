@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Igor Branco | Desenvolvedor Full Stack em formação</title>
+    <meta name="description" content="Portfólio de Igor Branco — Desenvolvedor Full Stack em formação, Aprendiz de Projetos na AppMax. JavaScript, React, Node.js, Java e Python.">
+    <meta name="author" content="Igor Branco">
+    <meta name="theme-color" content="#0d1117">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" href="https://portifolioigordesouza.netlify.app/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Igor Branco">
+    <meta property="og:title" content="Igor Branco | Desenvolvedor Full Stack em formação">
+    <meta property="og:description" content="Desenvolvedor Full Stack em formação. JavaScript, React, Node.js e Python. Projetos, stack e contato.">
+    <meta property="og:url" content="https://portifolioigordesouza.netlify.app/">
+    <meta property="og:image" content="https://portifolioigordesouza.netlify.app/assets/img/igorpixel.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Igor Branco | Desenvolvedor Full Stack em formação">
+    <meta name="twitter:description" content="Desenvolvedor Full Stack em formação. JavaScript, React, Node.js e Python.">
+    <meta name="twitter:image" content="https://portifolioigordesouza.netlify.app/assets/img/igorpixel.png">
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%92%BB</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        /* escolha de animação antes da primeira pintura (evita flash) */
+        (function () {
+            var d = document.documentElement;
+            d.classList.add('js');
+            try {
+                if (localStorage.getItem('animationsDisabled') === 'true') {
+                    d.classList.add('animations-off');
+                }
+            } catch (e) { /* sem storage */ }
+        })();
+    </script>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Igor Branco",
+        "jobTitle": "Desenvolvedor Full Stack em formação",
+        "url": "https://portifolioigordesouza.netlify.app/",
+        "email": "mailto:igordesouzabranco@gmail.com",
+        "sameAs": [
+            "https://github.com/igordesouzabranco",
+            "https://linkedin.com/in/igor-de-souza-branco-b68630314"
+        ],
+        "knowsAbout": ["JavaScript", "React", "Node.js", "Java", "Spring", "Python", "Django", "PostgreSQL", "Docker", "PHP", "Laravel", "Make"]
+    }
+    </script>
+</head>
+<body>
+
+    <div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
+
+    <header class="header" id="top">
+        <div class="container">
+            <a href="#home" class="logo" data-cursor>
+                <span class="prompt">&gt;</span> <span class="logo-name">igor.branco</span>
+            </a>
+            <nav class="nav" id="nav-menu" aria-label="Navegação principal">
+                <a href="#sobre" class="nav-link"><span class="nav-num">01</span>Sobre</a>
+                <a href="#stack" class="nav-link"><span class="nav-num">02</span>Stack</a>
+                <a href="#projetos" class="nav-link"><span class="nav-num">03</span>Projetos</a>
+                <a href="#automacoes" class="nav-link" hidden><span class="nav-num">04</span>Automações</a>
+                <a href="#trajetoria" class="nav-link"><span class="nav-num">04</span>Trajetória</a>
+                <a href="#certificados" class="nav-link"><span class="nav-num">05</span>Certificados</a>
+                <a href="#commit" class="nav-link"><span class="nav-num">06</span>Commit</a>
+                <a href="#contato" class="nav-link"><span class="nav-num">07</span>Contato</a>
+            </nav>
+            <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- 00 — HERO -->
+        <section id="home" class="hero">
+            <div class="hero-glow" aria-hidden="true"></div>
+            <div class="container hero-inner">
+                <div class="hero-top">
+                    <p class="hero-greeting"><span class="pulse" aria-hidden="true"></span>// Olá, eu sou</p>
+                    <p class="hero-year">2026 — presente</p>
+                </div>
+
+                <h1 class="hero-title">
+                    <span class="hero-line"><span>Igor</span></span>
+                    <span class="hero-line hero-line--out"><span>Branco</span></span>
+                </h1>
+
+                <div class="hero-bottom">
+                    <div class="hero-id">
+                        <p class="hero-subtitle">Desenvolvedor Full Stack em formação</p>
+                        <ul class="hero-meta" aria-label="Status">
+                            <li class="hero-meta-item">Rio Grande do Sul · Brasil</li>
+                            <li class="hero-meta-item">Aprendiz de Projetos na AppMax</li>
+                            <li class="hero-meta-item">Estudo contínuo</li>
+                        </ul>
+                        <div class="hero-buttons">
+                            <a href="#contato" class="btn btn-primary" data-cursor>Entre em contato</a>
+                            <a href="#projetos" class="btn btn-secondary" data-cursor>Ver projetos</a>
+                            <a href="assets/cv/cv.pdf" download class="btn btn-secondary" data-cursor>
+                                <i class="fas fa-download" aria-hidden="true"></i> Baixar CV
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="hero-terminal" aria-label="Terminal de demonstração">
+                        <div class="terminal-header">
+                            <div class="terminal-buttons" aria-hidden="true">
+                                <span class="btn-close"></span>
+                                <span class="btn-minimize"></span>
+                                <span class="btn-maximize"></span>
+                            </div>
+                            <span class="terminal-title">igor@dev: ~/portfolio</span>
+                        </div>
+                        <div class="terminal-body">
+                            <p><span class="prompt-user">igor</span><span class="prompt-at">@</span><span class="prompt-host">dev</span><span class="prompt-colon">:</span><span class="prompt-path">~/portfolio</span><span class="prompt-symbol">$</span> cat skills.txt</p>
+                            <p class="output">[✓] Front-end Development</p>
+                            <p class="output">[✓] Back-end Development</p>
+                            <p class="output">[✓] Database Management</p>
+                            <p class="output">[✓] API Development</p>
+                            <p class="typing"><span class="prompt-user">igor</span><span class="prompt-at">@</span><span class="prompt-host">dev</span><span class="prompt-colon">:</span><span class="prompt-path">~/portfolio</span><span class="prompt-symbol">$</span> <span class="cursor-block">_</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Faixa de tecnologias -->
+        <div class="marquee" aria-hidden="true">
+            <div class="marquee-track">
+                <div class="marquee-group">
+<span class="marquee-item">JavaScript</span>
+                    <span class="marquee-item">React</span>
+                    <span class="marquee-item">Node.js</span>
+                    <span class="marquee-item">Express</span>
+                    <span class="marquee-item">Java</span>
+                    <span class="marquee-item">Python</span>
+                    <span class="marquee-item">Django</span>
+                    <span class="marquee-item">PostgreSQL</span>
+                    <span class="marquee-item">Docker</span>
+                    <span class="marquee-item">Git</span>
+                </div>
+                <div class="marquee-group">
+<span class="marquee-item">JavaScript</span>
+                    <span class="marquee-item">React</span>
+                    <span class="marquee-item">Node.js</span>
+                    <span class="marquee-item">Express</span>
+                    <span class="marquee-item">Java</span>
+                    <span class="marquee-item">Python</span>
+                    <span class="marquee-item">Django</span>
+                    <span class="marquee-item">PostgreSQL</span>
+                    <span class="marquee-item">Docker</span>
+                    <span class="marquee-item">Git</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 01 — SOBRE -->
+        <section id="sobre" class="section">
+            <div class="container">
+                <h2 class="section-title" data-index="01">
+                    <span class="section-prompt"><span class="prompt-user">igor</span><span class="prompt-at">@</span><span class="prompt-host">dev</span><span class="prompt-colon">:</span><span class="prompt-path">~/portfolio</span><span class="prompt-symbol">$</span></span>
+                    <span class="section-name">Sobre</span>
+                </h2>
+
+                <div class="about-content">
+                    <div class="pixel-art-container reveal">
+                        <img src="assets/img/igorpixel.png" alt="Retrato pixel art de Igor Branco" class="pixel-art" width="200" height="200" loading="lazy" decoding="async">
+                        <div class="speech-bubbles" aria-hidden="true">
+                            <div class="bubble bubble-1">git push...</div>
+                            <div class="bubble bubble-2">npm install...</div>
+                            <div class="bubble bubble-3">python run.py...</div>
+                            <div class="bubble bubble-4">docker compose up...</div>
+                            <div class="bubble bubble-5">npm run dev...</div>
+                            <div class="bubble bubble-secret">secret...</div>
+                        </div>
+                    </div>
+
+                    <div class="about-text">
+                        <p class="reveal"><span class="comment">// Quem sou</span></p>
+                        <p class="reveal">Desenvolvedor em formação, cursando Técnico em Desenvolvimento de Sistemas no SENAC EAD. Possuo experiência prática em organização de dados e compreensão de sistemas ERP, com perfil de aprendizado rápido, responsabilidade e proatividade.</p>
+                        <p class="reveal"><span class="comment">// O que faço</span></p>
+                        <p class="reveal">Foco em JavaScript, HTML5 e CSS3. Familiarizado com metodologias ágeis como SCRUM e Kanban. Busco aplicar meus conhecimentos técnicos e competências de comunicação para contribuir com o desenvolvimento de soluções web.</p>
+                        <p class="reveal"><span class="comment">// Valores</span></p>
+                        <p class="reveal">Acredito em código limpo, aprendizado contínuo e trabalho em equipe. Cada linha de código deve ter um propósito e contribuir para a solução como um todo.</p>
+                    </div>
+                </div>
+
+                <div class="stats reveal">
+                    <div class="stat">
+                        <span class="stat-value" data-count="3">3</span>
+                        <span class="stat-label">projetos em destaque</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value" data-count="3">3</span>
+                        <span class="stat-label">formações em andamento</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value" data-count="1490">1.490</span>
+                        <span class="stat-label">horas de curso em andamento</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02 — STACK -->
+        <section id="stack" class="section">
+            <div class="container">
+                <h2 class="section-title" data-index="02">
+                    <span class="section-prompt"><span class="prompt-user">igor</span><span class="prompt-at">@</span><span class="prompt-host">dev</span><span class="prompt-colon">:</span><span class="prompt-path">~/portfolio</span><span class="prompt-symbol">$</span></span>
+                    <span class="section-name">Stack</span>
+                </h2>
+
+                <div class="stack-grid">
+                    <article class="stack-card reveal">
+                        <div class="stack-head"><span class="stack-num">01</span><h3 class="stack-title">Front-end</h3></div>
+                        <ul class="stack-list">
+                            <li>JavaScript</li>
+                            <li>React</li>
+                            <li>HTML5 &amp; CSS3</li>
+                        </ul>
+                    </article>
+                    <article class="stack-card reveal">
+                        <div class="stack-head"><span class="stack-num">02</span><h3 class="stack-title">Back-end</h3></div>
+                        <ul class="stack-list">
+                            <li>Node.js &amp; Express</li>
+                            <li>Java (Spring)</li>
+                            <li>Python (Django)</li>
+                            <li>APIs REST</li>
+                        </ul>
+                    </article>
+                    <article class="stack-card reveal">
+                        <div class="stack-head"><span class="stack-num">03</span><h3 class="stack-title">Banco de dados</h3></div>
+                        <ul class="stack-list">
+                            <li>PostgreSQL</li>
+                            <li>MariaDB / MySQL</li>
+                            <li>MongoDB</li>
+                            <li>Sequelize (ORM)</li>
+                        </ul>
+                    </article>
+                    <article class="stack-card reveal">
+                        <div class="stack-head"><span class="stack-num">04</span><h3 class="stack-title">Ferramentas &amp; deploy</h3></div>
+                        <ul class="stack-list">
+                            <li>Git &amp; GitHub</li>
+                            <li>Docker</li>
+                            <li>Render</li>
+                            <li>Netlify</li>
+                            <li>Swagger / Insomnia</li>
+                        </ul>
+                    </article>
+                    <article class="stack-card reveal">
+                        <div class="stack-head"><span class="stack-num">05</span><h3 class="stack-title">Processo &amp; negócio</h3></div>
+                        <ul class="stack-list">
+                            <li>SCRUM e Kanban</li>
+                            <li>SAP / ERP</li>
+                            <li>Organização de documentos</li>
+                        </ul>
+                    </article>
+                    <article class="stack-card reveal">
+                        <div class="stack-head"><span class="stack-num">06</span><h3 class="stack-title">Estudando agora</h3></div>
+                        <ul class="stack-list">
+                            <li>PHP</li>
+                            <li>Laravel</li>
+                            <li>Make</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03 — PROJETOS -->
+        <section id="projetos" class="section">
+            <div class="container">
+                <h2 class="section-title" data-index="03">
+                    <span class="section-prompt"><span class="prompt-user">igor</span><span class="prompt-at">@</span><span class="prompt-host">dev</span><span class="prompt-colon">:</span><span class="prompt-path">~/portfolio</span><span class="prompt-symbol">$</span></span>
+                    <span class="section-name">Projetos</span>
+                </h2>
+
+                <div class="projects-list">
+                    <article class="project-row reveal" data-project="snakit">
+                        <div class="project-meta">
+                            <span class="project-index">01</span>
+                            <span class="project-kind"><i class="fas fa-terminal" aria-hidden="true"></i> Ferramenta CLI</span>
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title">Snakit</h3>
+                            <p class="project-subtitle">Scaffolder de projetos direto no terminal</p>
+                            <p class="project-description">CLI scaffolder que gera estruturas de pastas e templates de projeto — MVC, Vite e FastAPI — direto no terminal, com foco em produtividade e extensibilidade.</p>
+                            <div class="project-tags">
+                                <span class="tag">CLI</span>
+                                <span class="tag">Node.js</span>
+                                <span class="tag">JavaScript</span>
+                            </div>
+                            <div class="project-actions">
+                                <button class="project-link project-modal-btn" data-project="snakit" data-cursor>
+                                    <i class="fas fa-info-circle" aria-hidden="true"></i> Ver detalhes
+                                </button>
+                                <a href="https://github.com/igordesouzabranco/snakit-cli" target="_blank" rel="noopener noreferrer" class="project-link" data-cursor>
+                                    <i class="fab fa-github" aria-hidden="true"></i> GitHub
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-row reveal" data-project="origo-api">
+                        <div class="project-meta">
+                            <span class="project-index">02</span>
+                            <span class="project-kind"><i class="fas fa-network-wired" aria-hidden="true"></i> API REST</span>
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title">Origo API</h3>
+                            <p class="project-subtitle">Gerenciamento de produtos com Spring Boot</p>
+                            <p class="project-description">API REST de gerenciamento de produtos construída com Spring Boot 4 e Java 21. CRUD completo com persistência em PostgreSQL, documentação interativa via Swagger e suporte a MCP para interação com agentes de IA. Deploy via Docker no Render com banco Neon.</p>
+                            <div class="project-tags">
+                                <span class="tag">Java</span>
+                                <span class="tag">Spring</span>
+                                <span class="tag">PostgreSQL</span>
+                            </div>
+                            <div class="project-actions">
+                                <button class="project-link project-modal-btn" data-project="origo-api" data-cursor>
+                                    <i class="fas fa-info-circle" aria-hidden="true"></i> Ver detalhes
+                                </button>
+                                <a href="https://github.com/igordesouzabranco/origo-api" target="_blank" rel="noopener noreferrer" class="project-link" data-cursor>
+                                    <i class="fab fa-github" aria-hidden="true"></i> GitHub
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-row reveal" data-project="collegium-api">
+                        <div class="project-meta">
+                            <span class="project-index">03</span>
+                            <span class="project-kind"><i class="fas fa-graduation-cap" aria-hidden="true"></i> API REST</span>
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title">Collegium API</h3>
+                            <p class="project-subtitle">Gestão universitária com autenticação JWT</p>
+                            <p class="project-description">API REST de gestão universitária com Node.js, Express e Sequelize: cursos, turmas, alunos, notas e presenças, com autenticação JWT.</p>
+                            <div class="project-tags">
+                                <span class="tag">Node.js</span>
+                                <span class="tag">Express</span>
+                                <span class="tag">Sequelize</span>
+                            </div>
+                            <div class="project-actions">
+                                <button class="project-link project-modal-btn" data-project="collegium-api" data-cursor>
+                                    <i class="fas fa-info-circle" aria-hidden="true"></i> Ver detalhes
+                                </button>
+                                <a href="https://github.com/igordesouzabranco/collegium-api" target="_blank" rel="noopener noreferrer" class="project-link" data-cursor>
+                                    <i class="fab fa-github" aria-hidden="true"></i> GitHub
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04 — AUTOMAÇÕES (oculta por enquanto; ao reativar, some +1 nos data-index/nav-num das seções seguintes) -->
+        <section id="automacoes" class="section section--alt" hidden>
+            <div class="container">
+                <h2 class="section-title" data-index="04">
+                    <span class="section-prompt"><span class="prompt-user">igor</span><span class="prompt-at">@</span><span class="prompt-host">dev</span><span class="prompt-colon">:</span><span class="prompt-path">~/portfolio</span><span class="prompt-symbol">$</span></span>
+                    <span class="section-name">Automações</span>
+                </h2>
+
+                <p class="section-sub reveal"><span class="comment">//</span> Scripts, fluxos e ferramentas que eliminam trabalho repetitivo. Seção em construção — os cards abaixo são placeholders.</p>
+
+                <div class="auto-grid">
+                    <article class="auto-card auto-card--ph reveal">
+                        <div class="auto-head">
+                            <span class="auto-num">01</span>
+                            <span class="auto-badge">placeholder</span>
+                        </div>
+                        <h3 class="auto-title">{{ titulo da automação }}</h3>
+                        <p class="auto-desc">{{ descrição curta: o que a automação faz, qual problema ela resolve e onde roda }}</p>
+                        <div class="project-tags">
+                            <span class="tag">{{ ferramenta }}</span>
+                            <span class="tag">{{ linguagem }}</span>
+                        </div>
+                        <p class="auto-status"><span class="comment">// status:</span> em breve</p>
+                    </article>
+
+                    <article class="auto-card auto-card--ph reveal">
+                        <div class="auto-head">
+                            <span class="auto-num">02</span>
+                            <span class="auto-badge">placeholder</span>
+                        </div>
+                        <h3 class="auto-title">{{ titulo da automação }}</h3>
+                        <p class="auto-desc">{{ descrição curta: o que a automação faz, qual problema ela resolve e onde roda }}</p>
+                        <div class="project-tags">
+                            <span class="tag">{{ ferramenta }}</span>
+                            <span class="tag">{{ linguagem }}</span>
+                        </div>
+                        <p class="auto-status"><span class="comment">// status:</span> em breve</p>
+                    </article>
+
+                    <article class="auto-card auto-card--ph reveal">
+                        <div class="auto-head">
+                            <span class="auto-num">03</span>
+                            <span class="auto-badge">placeholder</span>
+                        </div>
+                        <h3 class="auto-title">{{ titulo da automação }}</h3>
+                        <p class="auto-desc">{{ descrição curta: o que a automação faz, qual problema ela resolve e onde roda }}</p>
+                        <div class="project-tags">
+                            <span class="tag">{{ ferramenta }}</span>
+                            <span class="tag">{{ linguagem }}</span>
+                        </div>
+                        <p class="auto-status"><span class="comment">// status:</span> em breve</p>
+                    </article>
+                </div>
+
+                <div class="auto-skills reveal">
+                    <p class="auto-skills-label"><span class="comment">// ferramentas de automação</span></p>
+                    <ul class="auto-skills-list">
+                        <li>Selenium</li>
+                        <li>Pytest</li>
+                        <li>GitHub Actions</li>
+                        <li>Scripts Python</li>
+                        <li>Scripts Bash</li>
+                        <li>Docker</li>
+                        <li>Webhooks</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 05 — TRAJETÓRIA -->
+        <section id="trajetoria" class="section">
+            <div class="container">
+                <h2 class="section-title" data-index="04">
+                    <span class="section-prompt"><span class="prompt-user">igor</span><span class="prompt-at">@</span><span class="prompt-host">dev</span><span class="prompt-colon">:</span><span class="prompt-path">~/portfolio</span><span class="prompt-symbol">$</span></span>
+                    <span class="section-name">Trajetória</span>
+                </h2>
+
+                <div class="trajectory">
+                    <div class="trajectory-col">
+                        <h3 class="trajectory-heading"><span class="comment">//</span> Experiência</h3>
+                        <div class="timeline-item reveal">
+                            <div class="timeline-content">
+                                <span class="timeline-date">2026 — Atual</span>
+                                <h4 class="timeline-title">Aprendiz de Projetos</h4>
+                                <p class="timeline-company">AppMax</p>
+                                <p class="timeline-description">Organização de documentos e otimização de processos. Digitalização de registros para arquivamento eletrônico. Atuação com sistema SAP.</p>
+                                <div class="timeline-tags">
+                                    <span class="tag">SAP</span>
+                                    <span class="tag">Organização</span>
+                                    <span class="tag">ERP</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="trajectory-col">
+                        <h3 class="trajectory-heading"><span class="comment">//</span> Formação</h3>
+                        <div class="timeline-item reveal">
+                            <div class="timeline-content">
+                                <span class="timeline-date">2026 — 2028</span>
+                                <h4 class="timeline-title">Técnico em Desenvolvimento de Sistemas</h4>
+                                <p class="timeline-company">SENAC EAD</p>
+                                <p class="timeline-description">Formação técnica com foco em JavaScript, Java, HTML5, CSS3 e metodologias ágeis como SCRUM e Kanban.</p>
+                                <div class="timeline-tags">
+                                    <span class="tag">JavaScript</span>
+                                    <span class="tag">Java</span>
+                                    <span class="tag">HTML5</span>
+                                    <span class="tag">CSS3</span>
+                                    <span class="tag">SCRUM</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 06 — CERTIFICADOS -->
+        <section id="certificados" class="section">
+            <div class="container">
+                <h2 class="section-title" data-index="05">
+                    <span class="section-prompt"><span class="prompt-user">igor</span><span class="prompt-at">@</span><span class="prompt-host">dev</span><span class="prompt-colon">:</span><span class="prompt-path">~/portfolio</span><span class="prompt-symbol">$</span></span>
+                    <span class="section-name">Certificados</span>
+                </h2>
+
+                <div class="cert-grid">
+                    <article class="cert-card reveal">
+                        <div class="cert-icon" aria-hidden="true"><i class="fas fa-graduation-cap"></i></div>
+                        <div class="cert-info">
+                            <h3 class="cert-title">Técnico em Desenvolvimento de Sistemas</h3>
+                            <p class="cert-issuer">SENAC EAD <span class="cert-date-inline">2026 — 2028</span></p>
+                            <p class="cert-meta">Carga horária: 1200h | <span class="cert-status cert-status-progress">Cursando</span></p>
+                            <div class="cert-tags">
+                                <span class="tag">JavaScript</span>
+                                <span class="tag">HTML5</span>
+                                <span class="tag">CSS3</span>
+                                <span class="tag">Java</span>
+                                <span class="tag">Banco de Dados</span>
+                                <span class="tag">SCRUM</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="cert-card reveal">
+                        <div class="cert-icon" aria-hidden="true"><i class="fas fa-graduation-cap"></i></div>
+                        <div class="cert-info">
+                            <h3 class="cert-title">JavaScript TypeScript do básico ao avançado (JS + TS)</h3>
+                            <p class="cert-issuer">Udemy</p>
+                            <p class="cert-meta">Carga horária: 150h | <span class="cert-status cert-status-progress">Cursando</span></p>
+                            <div class="cert-tags">
+                                <span class="tag">React</span>
+                                <span class="tag">Redux</span>
+                                <span class="tag">Node</span>
+                                <span class="tag">Express</span>
+                                <span class="tag">Next.js</span>
+                                <span class="tag">Strapi</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="cert-card reveal">
+                        <div class="cert-icon" aria-hidden="true"><i class="fas fa-graduation-cap"></i></div>
+                        <div class="cert-info">
+                            <h3 class="cert-title">Python 3 do básico ao avançado, com projetos reais</h3>
+                            <p class="cert-issuer">Udemy</p>
+                            <p class="cert-meta">Carga horária: 140h | <span class="cert-status cert-status-progress">Cursando</span></p>
+                            <div class="cert-tags">
+                                <span class="tag">POO</span>
+                                <span class="tag">Django</span>
+                                <span class="tag">SQL</span>
+                                <span class="tag">Pytest</span>
+                                <span class="tag">Selenium</span>
+                                <span class="tag">Deploy Linux</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 07 — ÚLTIMO COMMIT (API do GitHub) -->
+        <section id="commit" class="section section--alt">
+            <div class="container">
+                <h2 class="section-title" data-index="06">
+                    <span class="section-prompt"><span class="prompt-user">igor</span><span class="prompt-at">@</span><span class="prompt-host">dev</span><span class="prompt-colon">:</span><span class="prompt-path">~/portfolio</span><span class="prompt-symbol">$</span></span>
+                    <span class="section-name">Último commit</span>
+                </h2>
+
+                <div class="now-content">
+                    <div class="now-info">
+                        <p class="now-description" id="nowRepoName"><span class="comment">// Repo:</span> ---</p>
+                        <p class="now-description" id="nowCommitDate"><span class="comment">// Data:</span> ---</p>
+                        <p class="now-description" id="nowCommitSha"><span class="comment">// Commit:</span> ---</p>
+                        <a href="https://github.com/igordesouzabranco" target="_blank" rel="noopener noreferrer" class="project-link now-github-link" data-cursor>
+                            <i class="fab fa-github" aria-hidden="true"></i> Ver mais no GitHub
+                        </a>
+                    </div>
+
+                    <div class="now-terminal">
+                        <div class="terminal-header">
+                            <div class="terminal-buttons" aria-hidden="true">
+                                <span class="btn-close"></span>
+                                <span class="btn-minimize"></span>
+                                <span class="btn-maximize"></span>
+                            </div>
+                            <span class="terminal-title">igor@dev: ~/portfolio</span>
+                        </div>
+                        <div class="terminal-body">
+                            <p><span class="prompt">&gt;</span> git log --oneline -n 1</p>
+                            <div id="commitsList" class="commits-list" aria-live="polite">
+                                <p class="output">Carregando...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 08 — CONTATO -->
+        <section id="contato" class="section">
+            <div class="container">
+                <div class="contact-top">
+                    <div class="contact-head">
+                        <h2 class="section-title" data-index="07">
+                            <span class="section-prompt"><span class="prompt-user">igor</span><span class="prompt-at">@</span><span class="prompt-host">dev</span><span class="prompt-colon">:</span><span class="prompt-path">~/portfolio</span><span class="prompt-symbol">$</span></span>
+                            <span class="section-name">Contato</span>
+                        </h2>
+                        <p class="contact-headline reveal">Vamos<br>conversar</p>
+                        <p class="contact-intro reveal"><span class="comment">// Estou disponível para novos projetos.</span></p>
+                    </div>
+                </div>
+
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <div class="contact-links">
+                            <div class="contact-link-with-copy">
+                                <a href="mailto:igordesouzabranco@gmail.com" class="contact-link" data-cursor>
+                                    <i class="fas fa-envelope" aria-hidden="true"></i> igordesouzabranco@gmail.com
+                                </a>
+                                <button type="button" class="copy-email-btn" aria-label="Copiar e-mail" data-email="igordesouzabranco@gmail.com">
+                                    <i class="far fa-copy" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                            <a href="https://github.com/igordesouzabranco" target="_blank" rel="noopener noreferrer" class="contact-link" data-cursor>
+                                <i class="fab fa-github" aria-hidden="true"></i> github.com/igordesouzabranco
+                            </a>
+                            <a href="https://linkedin.com/in/igor-de-souza-branco-b68630314" target="_blank" rel="noopener noreferrer" class="contact-link" data-cursor>
+                                <i class="fab fa-linkedin" aria-hidden="true"></i> linkedin.com/in/igor-de-souza-branco-b68630314
+                            </a>
+                            <a href="https://xp-portfolio-igorbranco.netlify.app/" target="_blank" rel="noopener noreferrer" class="contact-link" data-cursor>
+                                <i class="fas fa-file-alt" aria-hidden="true"></i> xp-portfolio-igorbranco.netlify.app
+                            </a>
+                            <a href="https://wa.me/55" target="_blank" rel="noopener noreferrer" class="contact-link" id="whatsappLink" style="display:none;" data-cursor>
+                                <i class="fab fa-whatsapp" aria-hidden="true"></i> <span id="whatsappText"></span>
+                            </a>
+                            <div class="contact-link-with-copy">
+                                <a href="#home" class="contact-link" data-cursor>
+                                    <i class="fas fa-terminal" aria-hidden="true"></i> npx igor-portfolio
+                                </a>
+                                <button type="button" class="npx" aria-label="Copiar comando" data-email="npx igor-portfolio">
+                                    <i class="far fa-copy" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Trocar FORM_ENDPOINT em assets/js/main.js para mudar o destino de envio -->
+                    <form class="contact-form" id="contactForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+                        <input type="hidden" name="form-name" value="contact">
+                        <p class="hidden" style="display:none">
+                            <label>Não preencha este campo: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+                        </p>
+                        <div class="form-group">
+                            <label for="name"><span class="prompt">&gt;</span> Nome</label>
+                            <input type="text" id="name" name="name" required autocomplete="name" aria-describedby="name-error">
+                            <p class="field-error" id="name-error" role="alert"></p>
+                        </div>
+                        <div class="form-group">
+                            <label for="email"><span class="prompt">&gt;</span> E-mail</label>
+                            <input type="email" id="email" name="email" required autocomplete="email" aria-describedby="email-error">
+                            <p class="field-error" id="email-error" role="alert"></p>
+                        </div>
+                        <div class="form-group">
+                            <label for="message"><span class="prompt">&gt;</span> Mensagem</label>
+                            <textarea id="message" name="message" rows="5" required aria-describedby="message-error"></textarea>
+                            <p class="field-error" id="message-error" role="alert"></p>
+                        </div>
+                        <button type="submit" class="btn btn-primary" data-cursor>Enviar mensagem</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-big" aria-hidden="true">IGOR BRANCO</div>
+            <div class="footer-row">
+                <p><span class="prompt">&gt;</span> © <span id="year">2026</span> Igor Branco</p>
+                <button class="animations-toggle" id="animationsToggle" aria-label="Desligar animações" aria-pressed="false">
+                    <i class="fas fa-running" aria-hidden="true"></i> <span class="toggle-text">Desligar animações</span>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" aria-label="Voltar ao topo" data-cursor>
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <div class="project-modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" aria-label="Fechar detalhes"><i class="fas fa-times" aria-hidden="true"></i></button>
+            <div class="modal-header">
+                <div class="modal-icon" aria-hidden="true"></div>
+                <h3 class="modal-title" id="modalTitle"></h3>
+            </div>
+            <p class="modal-description"></p>
+            <div class="modal-tags"></div>
+            <div class="modal-links">
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-cursor>
+                    <i class="fab fa-github" aria-hidden="true"></i> Ver no GitHub
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="assets/js/main.js" defer></script>
+</body>
+</html>
+
