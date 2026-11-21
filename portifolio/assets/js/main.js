@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 /* ============================================================
    Igor Branco — Portfólio · main.js
    Consolida: navegação, terminal, GitHub API, modal,
@@ -686,18 +687,13 @@ document.querySelectorAll('.copy-email-btn, .npx').forEach((btn) => {
    ============================================================ */
 (function initGithub() {
     const CACHE_KEY = 'github_recent_commit';
-    const CACHE_TTL = 5 * 60 * 1000;
+    const CACHE_TTL = 30 * 60 * 1000; // 30 minutos
 
     function getCache() {
         try {
-            const raw = sessionStorage.getItem(CACHE_KEY);
+            const raw = localStorage.getItem(CACHE_KEY);
             if (!raw) return null;
-            const data = JSON.parse(raw);
-            if (Date.now() - data.timestamp > CACHE_TTL) {
-                sessionStorage.removeItem(CACHE_KEY);
-                return null;
-            }
-            return data.commit;
+            return JSON.parse(raw); // Retorna { timestamp, commit } sem apagar ainda
         } catch (_) {
             return null;
         }
@@ -705,7 +701,7 @@ document.querySelectorAll('.copy-email-btn, .npx').forEach((btn) => {
 
     function setCache(commit) {
         try {
-            sessionStorage.setItem(CACHE_KEY, JSON.stringify({ timestamp: Date.now(), commit }));
+            localStorage.setItem(CACHE_KEY, JSON.stringify({ timestamp: Date.now(), commit }));
         } catch (_) { /* storage cheio */ }
     }
 
@@ -724,30 +720,31 @@ document.querySelectorAll('.copy-email-btn, .npx').forEach((btn) => {
     }
 
     async function fetchLatestCommit() {
-        const reposUrl = `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=pushed&per_page=1`;
-        const reposResponse = await fetch(reposUrl);
-        if (!reposResponse.ok) throw new Error(`GitHub API (repos): ${reposResponse.status}`);
+        // Apenas 1 requisição em vez de 2
+        const eventsUrl = `https://api.github.com/users/${GITHUB_USERNAME}/events/public?per_page=15`;
+        const response = await fetch(eventsUrl);
+        if (!response.ok) throw new Error(`GitHub API: ${response.status}`);
 
-        const repos = await reposResponse.json();
-        if (repos.length === 0) return null;
-        const repo = repos[0];
+        const events = await response.json();
+        const pushEvent = events.find(
+            (e) => e.type === 'PushEvent' && e.payload && e.payload.commits && e.payload.commits.length > 0
+        );
 
-        const commitsUrl = `https://api.github.com/repos/${repo.full_name}/commits?per_page=1`;
-        const commitsResponse = await fetch(commitsUrl);
-        if (!commitsResponse.ok) throw new Error(`GitHub API (commits): ${commitsResponse.status}`);
+        if (!pushEvent) return null;
 
-        const repoCommits = await commitsResponse.json();
-        if (repoCommits.length === 0) return null;
-
-        const c = repoCommits[0];
+        // O último commit do push fica no final do array
+        const commits = pushEvent.payload.commits;
+        const c = commits[commits.length - 1];
+        const repoFullName = pushEvent.repo.name; // Ex: "usuario/repositorio"
+        const repoShortName = repoFullName.split('/')[1] || repoFullName;
 
         return {
-            repo: repo.name,
-            repoUrl: repo.html_url,
-            message: c.commit.message.split('\n')[0],
+            repo: repoShortName,
+            repoUrl: `https://github.com/${repoFullName}`,
+            message: c.message.split('\n')[0],
             sha: c.sha.substring(0, 7),
-            date: c.commit.author.date,
-            commitUrl: c.html_url
+            date: pushEvent.created_at,
+            commitUrl: `https://github.com/${repoFullName}/commit/${c.sha}`
         };
     }
 
@@ -793,8 +790,10 @@ document.querySelectorAll('.copy-email-btn, .npx').forEach((btn) => {
         if (!container) return;
 
         const cached = getCache();
-        if (cached) {
-            renderCommit(cached);
+
+        // Se o cache existe e ainda está dentro dos 30 minutos, usa direto
+        if (cached && (Date.now() - cached.timestamp < CACHE_TTL)) {
+            renderCommit(cached.commit);
             return;
         }
 
@@ -803,16 +802,24 @@ document.querySelectorAll('.copy-email-btn, .npx').forEach((btn) => {
             if (commit) {
                 setCache(commit);
                 renderCommit(commit);
+            } else if (cached) {
+                renderCommit(cached.commit); // Fallback se não houver eventos recentes
             } else {
                 renderError();
             }
         } catch (_) {
-            renderError();
+            // Se der erro 403 (rate limit), exibe o cache antigo em vez de quebrar a tela
+            if (cached) {
+                renderCommit(cached.commit);
+            } else {
+                renderError();
+            }
         }
     }
 
     loadRecentCommit();
 })();
+
 
 /* ============================================================
    DIVERSOS
