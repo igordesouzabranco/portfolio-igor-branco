@@ -726,25 +726,53 @@ document.querySelectorAll('.copy-email-btn, .npx').forEach((btn) => {
         if (!response.ok) throw new Error(`GitHub API: ${response.status}`);
 
         const events = await response.json();
-        const pushEvent = events.find(
-            (e) => e.type === 'PushEvent' && e.payload && e.payload.commits && e.payload.commits.length > 0
-        );
+        // A API de eventos do GitHub não envia mais o array `commits` no PushEvent;
+        // agora só vem `head` (SHA do último commit do push). Aceita os dois formatos.
+        // Ignora o repositório de perfil (usuario/usuario), que recebe merges e commits automáticos
+        const profileRepo = `${GITHUB_USERNAME}/${GITHUB_USERNAME}`.toLowerCase();
+
+        // A lista nem sempre vem em ordem cronológica, então ordena pelo mais recente
+        const pushEvent = events
+            .filter(
+                (e) => e.type === 'PushEvent' && e.payload &&
+                    e.repo && e.repo.name.toLowerCase() !== profileRepo &&
+                    (e.payload.head || (e.payload.commits && e.payload.commits.length > 0))
+            )
+            .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))[0];
 
         if (!pushEvent) return null;
 
-        // O último commit do push fica no final do array
-        const commits = pushEvent.payload.commits;
-        const c = commits[commits.length - 1];
         const repoFullName = pushEvent.repo.name; // Ex: "usuario/repositorio"
         const repoShortName = repoFullName.split('/')[1] || repoFullName;
+
+        let sha;
+        let message = '';
+        const commits = pushEvent.payload.commits;
+
+        if (commits && commits.length > 0) {
+            // Formato antigo: o último commit do push fica no final do array
+            const c = commits[commits.length - 1];
+            sha = c.sha;
+            message = c.message;
+        } else {
+            // Formato novo: busca a mensagem do commit pelo SHA do `head`
+            sha = pushEvent.payload.head;
+            try {
+                const commitResponse = await fetch(`https://api.github.com/repos/${repoFullName}/commits/${sha}`);
+                if (commitResponse.ok) {
+                    const commitData = await commitResponse.json();
+                    message = commitData.commit.message;
+                }
+            } catch (_) { /* segue só com o SHA */ }
+        }
 
         return {
             repo: repoShortName,
             repoUrl: `https://github.com/${repoFullName}`,
-            message: c.message.split('\n')[0],
-            sha: c.sha.substring(0, 7),
+            message: (message || '(mensagem indisponível)').split('\n')[0],
+            sha: sha.substring(0, 7),
             date: pushEvent.created_at,
-            commitUrl: `https://github.com/${repoFullName}/commit/${c.sha}`
+            commitUrl: `https://github.com/${repoFullName}/commit/${sha}`
         };
     }
 
