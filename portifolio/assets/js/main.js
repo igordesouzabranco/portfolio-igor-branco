@@ -478,6 +478,13 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
    MODAL DE PROJETOS
    ============================================================ */
 const projectData = {
+    'devvrapped': {
+        title: 'Devvrapped',
+        icon: '<i class="fa-solid fa-server"></i>',
+        description: 'O Devvrapped lê o seu ano no GitHub (commits, linguagens, horários, repositórios) e transforma tudo em um card vertical 1080×1920, pronto para postar. Você cola a URL do seu perfil, e em alguns segundos baixa o PNG ou recebe por e-mail.',
+        tags: ['PHP', 'PHPMailer', 'Github API'],
+        github: 'https://github.com/igordesouzabranco/devvrapped'
+    },
     'snakit': {
         title: 'Snakit',
         icon: '<i class="fas fa-terminal"></i>',
