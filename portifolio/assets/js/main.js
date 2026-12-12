@@ -478,6 +478,16 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
    MODAL DE PROJETOS
    ============================================================ */
 const projectData = {
+    'pharus': {
+        title: 'Pharus API',
+        icon: '<i class="fa-solid fa-server"></i>',
+        description: 'API GraphQL de monitoramento de uptime escrita em Rust e rodando no\n' +
+            'Cloudflare Workers (wasm). Você cadastra sites e APIs; ele visita cada um de\n' +
+            'tempos em tempos, grava as checagens, abre e fecha incidentes sozinho e avisa\n' +
+            'em tempo real (WebSocket) quando um site cai ou volta.',
+        tags: ['Rust', 'CloudFlare Workers', 'GraphQL'],
+        github: 'https://github.com/igordesouzabranco/pharus-api'
+    },
     'devvrapped': {
         title: 'Devvrapped',
         icon: '<i class="fa-solid fa-server"></i>',
