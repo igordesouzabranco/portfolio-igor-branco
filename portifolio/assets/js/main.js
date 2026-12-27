@@ -50,6 +50,7 @@ function showNotification(message, type = 'info') {
 
     function sync() {
         const off = root.classList.contains('animations-off');
+        document.body.classList.toggle('animations-disabled', off);
         if (label) label.textContent = off ? 'Ligar animações' : 'Desligar animações';
         toggle.setAttribute('aria-pressed', String(off));
         toggle.setAttribute('aria-label', off ? 'Ligar animações' : 'Desligar animações');
