@@ -33,23 +33,23 @@
     /* glass: fundo bem translúcido + reflexo diagonal de vidro por cima */
     background-color: rgba(13, 17, 23, .38);
     background-image: linear-gradient(135deg,
-        rgba(255, 255, 255, .09) 0%,
-        rgba(255, 255, 255, .03) 32%,
-        rgba(255, 255, 255, 0) 58%,
-        rgba(88, 166, 255, .05) 100%);
+    rgba(255, 255, 255, .09) 0%,
+    rgba(255, 255, 255, .03) 32%,
+    rgba(255, 255, 255, 0) 58%,
+    rgba(88, 166, 255, .05) 100%);
     -webkit-backdrop-filter: blur(18px) saturate(170%);
     backdrop-filter: blur(18px) saturate(170%);
     border-color: rgba(255, 255, 255, .30);
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, .18),
-        inset 0 0 40px rgba(88, 166, 255, .07),
-        0 0 0 1px rgba(0, 0, 0, .35),
-        1px 1px 0 var(--border-color), 2px 2px 0 var(--border-color),
-        3px 3px 0 var(--border-color), 4px 4px 0 var(--border-color),
-        5px 5px 0 var(--border-color), 6px 6px 0 var(--border-color),
-        7px 7px 0 var(--bg-tertiary), 8px 8px 0 var(--bg-tertiary),
-        9px 9px 0 var(--bg-tertiary), 10px 10px 0 var(--bg-tertiary),
-        11px 11px 0 var(--bg-tertiary), 12px 12px 0 var(--bg-tertiary);
+            inset 0 1px 0 rgba(255, 255, 255, .18),
+            inset 0 0 40px rgba(88, 166, 255, .07),
+            0 0 0 1px rgba(0, 0, 0, .35),
+            1px 1px 0 var(--border-color), 2px 2px 0 var(--border-color),
+            3px 3px 0 var(--border-color), 4px 4px 0 var(--border-color),
+            5px 5px 0 var(--border-color), 6px 6px 0 var(--border-color),
+            7px 7px 0 var(--bg-tertiary), 8px 8px 0 var(--bg-tertiary),
+            9px 9px 0 var(--bg-tertiary), 10px 10px 0 var(--bg-tertiary),
+            11px 11px 0 var(--bg-tertiary), 12px 12px 0 var(--bg-tertiary);
 }
 
 /* header do terminal também deixa passar o fundo */
@@ -177,7 +177,7 @@ body.animations-disabled .hero-terminal::after { display: none; }
     display: block;
     position: absolute;
     bottom: 8px;
-    left: calc(min(100%, 560px) * .73);
+    left: calc(min(100%, 760px) * .76); /* depois do fim de "BRANCO" */
     width: 130px;
     cursor: grab;
     user-select: none;

@@ -77,6 +77,15 @@
                         ctx.lineWidth = 1.2;
                     }
                     ctx.stroke();
+                    if (opcoes.aresta && i === 0) { // filete de luz em cima e à esquerda
+                        const q = [[-1, 1], [-1, -1], [1, -1]].map(([a, b]) =>
+                            projetar(girar(v.x + a * .34, v.y + b * .34, v.z + .5)));
+                        ctx.beginPath();
+                        q.forEach((p, k) => ctx[k ? 'lineTo' : 'moveTo'](p[0] + dx, p[1]));
+                        ctx.strokeStyle = 'rgba(255, 255, 255, .55)';
+                        ctx.lineWidth = 1.2;
+                        ctx.stroke();
+                    }
                 });
             });
     }
@@ -123,7 +132,7 @@
         new MutationObserver(atualizar).observe(document.body, { attributes: true, attributeFilter: ['class'] });
     }
 
-    /* ---------- Título IGOR / DEV ---------- */
+    /* ---------- Título IGOR / BRANCO ---------- */
     // traços com 2 cubos de espessura, para ficar bem blocado
     // letras 7x9 com traço de 2 cubos: blocadas, mas com o vão aberto para dar leitura
     const LETRAS = {
@@ -131,25 +140,26 @@
         G: ['1111111', '1111111', '1100000', '1100000', '1101111', '1101111', '1100011', '1111111', '1111111'],
         O: ['1111111', '1111111', '1100011', '1100011', '1100011', '1100011', '1100011', '1111111', '1111111'],
         R: ['1111110', '1111111', '1100011', '1111111', '1111110', '1101100', '1100110', '1100011', '1100011'],
-        D: ['1111100', '1111110', '1100111', '1100011', '1100011', '1100011', '1100111', '1111110', '1111100'],
-        E: ['1111111', '1111111', '1100000', '1100000', '1111110', '1100000', '1100000', '1111111', '1111111'],
-        V: ['1100011', '1100011', '1100011', '1100011', '1100011', '1110111', '0111110', '0111110', '0011100']
+        B: ['1111110', '1111111', '1100011', '1111110', '1111110', '1100011', '1100011', '1111111', '1111110'],
+        A: ['0111110', '1111111', '1100011', '1100011', '1111111', '1111111', '1100011', '1100011', '1100011'],
+        N: ['1100011', '1110011', '1110011', '1111011', '1101011', '1101111', '1100111', '1100111', '1100011'],
+        C: ['0111111', '1111111', '1100000', '1100000', '1100000', '1100000', '1100000', '1111111', '0111111']
     };
-    const PALETA = ['#3fb950', '#58a6ff', '#bc8cff', '#f85149', '#d29922'].map(hex);
+    const PALETA = ['#00ff7f', '#00c8ff', '#a64dff', '#ff2d75', '#ffc400'].map(hex);
 
     function palavra(texto) {
         const largura = texto.length * 7.5 - .5;
         const v = [];
         [...texto].forEach((letra, i) => LETRAS[letra].forEach((linha, y) => [...linha].forEach((b, x) => {
             if (b !== '1') return;
-            for (let z = 0; z <= 1; z++) v.push({ g: i, x: i * 7.5 + x, y: y - 4, z });
+            for (let z = 0; z <= 2; z++) v.push({ g: i, x: i * 8.2 + x, y: y - 4, z });
         })));
         return ocultarInternas(v);
     }
 
     const titulo = document.getElementById('titulo3d');
     if (titulo && titulo.getContext) {
-        const palavras = [palavra('IGOR'), palavra('DEV')];
+        const palavras = [palavra('IGOR'), palavra('BRANCO')];
 
         cena(titulo, (ctx, larg, alt, t) => {
             const vivo = !parado();
@@ -166,7 +176,7 @@
                     const a = PALETA[pos | 0], b = PALETA[((pos | 0) + 1) % PALETA.length], m = pos % 1;
                     voxels.push({
                         linha,
-                        x: v.x - 15,
+                        x: v.x - 24, // centro da linha mais larga (BRANCO)
                         y: v.y + sentido * (4.9 + p * 2),
                         z: v.z + (vivo ? Math.sin(t * 2 + v.g * .8 + linha * 2) * .6 : 0) + sentido * p * 6,
                         cor: a.map((n, i) => n + (b[i] - n) * m),
@@ -180,7 +190,7 @@
             // no computador encosta no texto; no celular o bloco fica no meio
             const margem = window.innerWidth > 992 ? 3 : null;
             // célula menor que a caixa: sobra ~27% da largura para a rotação 3D não cortar
-            desenhar(ctx, larg, alt, voxels, larg / 44, yaw, pitch, { margem, aresta: true });
+            desenhar(ctx, larg, alt, voxels, larg / 66, yaw, pitch, { margem, aresta: true });
         });
         document.body.classList.add('titulo3d-ok');
     }
@@ -213,7 +223,7 @@
                 if (z < 1 && cabeca && y > 2) tom = z === fundo || y < 7 ? 'a' : letra === 'd' ? 'd' : 'a';
                 if (z < 1 && !cabeca && letra === 'k') tom = 'g';
                 v.push({ g, x: x - 7.5, y: y - 10, z, base: letra, cor: hex(CORES[tom]),
-                         olho: z === 1 && y === 8 && (x === 4 || x === 11) });
+                    olho: z === 1 && y === 8 && (x === 4 || x === 11) });
             }
         }));
         return ocultarInternas(v);
@@ -275,7 +285,7 @@
                 y += Math.sin(i * 78.2) * 25 * montagem;
                 z += Math.sin(i * 37.7) * 25 * montagem;
                 return { x, y, z, cor: v.olho && piscando ? pele : v.cor,
-                         oculta: montagem || (aceno && v.g === 'bracoD') ? null : v.oculta };
+                    oculta: montagem || (aceno && v.g === 'bracoD') ? null : v.oculta };
             });
 
             // gira conforme a seção passa pela tela
@@ -430,7 +440,7 @@
     /* ---------- Terminal vivo ---------- */
     // [comando, [[texto da saída, classe de cor]]]
     const SESSAO = [
-        ['whoami', [['Igor Branco · Desenvolvedor Full Stack', 't-azul']]],
+        ['whoami', [['Igor Branco · Futuro Engenheiro de Software', 't-azul']]],
         ['cat skills.txt', [['[✓] Front-end Development', 't-verde'], ['[✓] Back-end Development', 't-verde'],
             ['[✓] Database Management', 't-verde'], ['[✓] API Development', 't-verde']]],
         ['ls projetos/', [['snakit/  origo-api/  collegium-api/', 't-azul']]],
